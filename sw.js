@@ -1,4 +1,4 @@
-const CACHE='lippe-motos-v17';
+const CACHE='lippe-motos-v18';
 const FILES=['./','./index.html','./manifest.webmanifest','./icons/logo-pix.svg','./icons/icon-192.png?v=2','./icons/icon-512.png?v=2'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES.map(path=>new Request(path,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
